@@ -15,13 +15,14 @@
                 <h2>Ocean View Resort Admin</h2>
                 <div>
                     Welcome Manager, <%= user.getUsername() %> |
-                        <a href="login.jsp">Logout</a>
+                        <a href="LogoutServlet">Logout</a>
                 </div>
             </div>
             <div class="container">
                 <h2>Manager Dashboard</h2>
                 <div class="dashboard-links">
                     <a href="viewReservations.jsp" class="dashboard-card">Manage All Reservations</a>
+                    <a href="addStaff.jsp" class="dashboard-card">Add New Staff Account</a>
                     <a href="report.jsp" class="dashboard-card">Financial Reports & Totals</a>
                 </div>
             </div>

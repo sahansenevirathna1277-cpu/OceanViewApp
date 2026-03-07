@@ -59,16 +59,36 @@ public class ReservationDAO {
         return 0.0;
     }
 
+    public int getRoomCapacity(String roomType) {
+        String query = "SELECT capacity FROM rooms WHERE roomType = ?";
+        try (Connection conn = DBConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setString(1, roomType);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("capacity");
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return 3; // Fallback
+    }
+
     public boolean isRoomAvailable(String roomType, String checkIn, String checkOut) {
-        String query = "SELECT * FROM reservations WHERE roomType = ? AND " +
+        String query = "SELECT COUNT(*) FROM reservations WHERE roomType = ? AND " +
                 "(checkIn < ? AND checkOut > ?)";
         try (Connection conn = DBConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(query)) {
             ps.setString(1, roomType);
-            ps.setString(2, checkOut);
-            ps.setString(3, checkIn);
+            ps.setString(2, checkOut); // Ends after the new booking starts
+            ps.setString(3, checkIn); // Starts before the new booking ends
             try (ResultSet rs = ps.executeQuery()) {
-                return !rs.next(); // If not next, it means it's available
+                if (rs.next()) {
+                    int bookedCount = rs.getInt(1);
+                    int capacity = getRoomCapacity(roomType);
+                    return bookedCount < capacity; // True if there space left
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();

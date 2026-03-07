@@ -25,12 +25,7 @@
                         <label>Phone Number:</label>
                         <input type="text" name="phone" required>
 
-                        <label>Role:</label>
-                        <select name="role" required>
-                            <option value="guest">Guest</option>
-                            <option value="staff">Staff (Front Desk)</option>
-                            <option value="manager">Manager (Admin)</option>
-                        </select>
+                        <input type="hidden" name="role" value="guest">
 
                         <label>Password:</label>
                         <input type="password" name="password" required>

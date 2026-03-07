@@ -22,7 +22,7 @@
                                             style="font-weight: 600; color: #ffb703;">Dashboard</a>
                                         <% } %>
 
-                                            <a href="logout.jsp" class="logout-link">Logout</a>
+                                            <a href="LogoutServlet" class="logout-link">Logout</a>
 
                                             <% } else { %>
 

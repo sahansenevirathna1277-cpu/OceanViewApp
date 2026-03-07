@@ -1,6 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8" %>
 
-    <% // Check login if (session.getAttribute("user")==null) { response.sendRedirect("login.jsp"); return; }
+    <% /* Check login */ if (session.getAttribute("user")==null) { response.sendRedirect("login.jsp"); return; }
         com.oceanview.User user=(com.oceanview.User) session.getAttribute("user"); %>
 
         <!DOCTYPE html>

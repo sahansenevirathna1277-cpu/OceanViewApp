@@ -16,12 +16,8 @@ public class RegisterServlet extends HttpServlet {
         String user = request.getParameter("username");
         String pass = request.getParameter("password");
         String confirmPass = request.getParameter("confirmPassword");
-        String role = request.getParameter("role");
+        String role = "guest"; // Force all public registrations to be guest
         String phone = request.getParameter("phone");
-
-        if (role == null || (!role.equals("manager") && !role.equals("staff"))) {
-            role = "guest"; // Default fallback
-        }
 
         if (user == null || pass == null || confirmPass == null || phone == null ||
                 user.trim().isEmpty() || pass.trim().isEmpty() || phone.trim().isEmpty()) {

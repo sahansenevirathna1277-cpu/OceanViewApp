@@ -1,6 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8" %>
-    <% // 1. Fixed Session Check Logic if (session.getAttribute("user")==null && session.getAttribute("admin")==null) {
-        session.setAttribute("errorMessage", "Please login to view accommodations and book a room." );
+    <% /* 1. Fixed Session Check Logic */ if (session.getAttribute("user")==null && session.getAttribute("admin")==null)
+        { session.setAttribute("errorMessage", "Please login to view accommodations and book a room." );
         response.sendRedirect("login.jsp"); return; } %>
 
         <!DOCTYPE html>

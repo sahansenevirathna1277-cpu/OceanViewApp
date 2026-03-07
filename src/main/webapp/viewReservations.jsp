@@ -2,7 +2,8 @@
     <%@page import="com.oceanview.ReservationDAO" %>
         <%@page contentType="text/html" pageEncoding="UTF-8" %>
 
-            <% // Check login if (session.getAttribute("user")==null) { response.sendRedirect("login.jsp"); return; } %>
+            <% /* Check login */ if (session.getAttribute("user")==null) { response.sendRedirect("login.jsp"); return; }
+                %>
 
                 <!DOCTYPE html>
                 <html>
