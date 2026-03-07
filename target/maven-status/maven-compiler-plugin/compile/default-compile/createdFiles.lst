@@ -8,4 +8,6 @@ com\oceanview\RegisterServlet.class
 com\oceanview\ReservationDAO.class
 com\oceanview\User.class
 com\oceanview\ReservationServlet.class
+com\oceanview\AddStaffServlet.class
 bookstore\oceanviewapp\JakartaRestConfiguration.class
+com\oceanview\LogoutServlet.class
