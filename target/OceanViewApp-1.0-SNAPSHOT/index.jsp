@@ -33,7 +33,7 @@
             </p>
             <p style="font-size: 1.1rem; margin-top: 0.5rem; color: #1a4b6c;">
                 <strong>Email:</strong> reservations@oceanview.com <span style="margin: 0 1rem;">|</span>
-                <strong>Phone:</strong> 1-800-555-0199
+                <strong>Phone:</strong> 011 2244237
             </p>
         </div>
     </body>
